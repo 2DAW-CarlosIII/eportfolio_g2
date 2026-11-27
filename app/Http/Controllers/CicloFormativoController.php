@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\View\View;
+use App\Http\Requests\CicloFormativoRequest;
 
 class CicloFormativoController extends Controller
 {
@@ -1542,5 +1544,16 @@ class CicloFormativoController extends Controller
             'cicloFormativo' => $this->ciclosFormativos[$id],
             'id' => $id,
         ]);
+    }
+
+    
+    //STORE
+    public function store(CicloFormativoRequest $request)
+    {
+        $datos = $request->validated();
+        return redirect()->route('ciclos-formativos.index')
+        ->with('mensaje', "Ciclo formativo " . $datos['nombre'] . " creado.");
+
+        // Aquí, $datos solo contiene los campos validados.
     }
 }
