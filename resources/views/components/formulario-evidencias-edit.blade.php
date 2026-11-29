@@ -1,47 +1,86 @@
 @props(['id', 'evidencia'])
-<form action="{{ route('evidencias.update', $id) }}" method="PUT" class="max-w-xl space-y-5 rounded-lg bg-white p-6 shadow">
-@csrf
-  <div>
-    <label for="estudiante_id" class="mb-1 block text-sm font-medium text-gray-700">Estudiante</label>
-    <input type="number" id="estudiante_id" name="estudiante_id" value="{{ old('estudiante_id', $evidencia['estudiante_id']) }}" min="1"
-           class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
-  </div>
+<form action="{{ route('evidencias.update', $id) }}" method="POST" class="formulario">
+    @csrf
+    @method('PUT')
 
-  <div>
-    <label for="tarea_id" class="mb-1 block text-sm font-medium text-gray-700">Tarea</label>
-    <input type="number" id="tarea_id" name="tarea_id" value="{{ old('tarea_id', $evidencia['tarea_id']) }}" min="1"
-           class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
-  </div>
+    <div class="formulario-cabecera">
+        <span class="formulario-icono"><i class="bi bi-pencil-square" aria-hidden="true"></i></span>
+        <div>
+            <p class="formulario-titulo">Editar la evidencia</p>
+            <p class="formulario-subtitulo">Cambia los datos que necesites y guarda los cambios.</p>
+        </div>
+    </div>
 
-  <div>
-    <label for="url" class="mb-1 block text-sm font-medium text-gray-700">Dirección</label>
-    <input type="url" id="url" name="url" value="{{ old('url', $evidencia['url']) }}" placeholder="https://..."
-           class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
-  </div>
+    <div class="formulario-cuerpo">
+        <div>
+            <label for="estudiante_id" class="campo-etiqueta">Estudiante</label>
+            <div class="campo-caja">
+                <i class="bi bi-person-badge campo-icono" aria-hidden="true"></i>
+                <input type="number" id="estudiante_id" name="estudiante_id" value="{{ old('estudiante_id', $evidencia['estudiante_id']) }}" min="1" class="campo-control"
+                 @class(['border-red-500' => $errors->has('estudiante_id')])>
+            </div>
+            @error('estudiante_id')
+        <p class="mt-1 text-sm text-red-700">{{ $message }}</p>
+    @enderror
+        </div>
 
-  <div>
-    <label for="descripcion" class="mb-1 block text-sm font-medium text-gray-700">Descripción</label>
-    <textarea id="descripcion" name="descripcion" rows="4"
-              class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">{{ old('descripcion', $evidencia['descripcion']) }}</textarea>
-  </div>
+        <div>
+            <label for="tarea_id" class="campo-etiqueta">Tarea</label>
+            <div class="campo-caja">
+                <i class="bi bi-list-check campo-icono" aria-hidden="true"></i>
+                <input type="number" id="tarea_id" name="tarea_id" value="{{ old('tarea_id', $evidencia['tarea_id']) }}" min="1" class="campo-control"
+                 @class(['border-red-500' => $errors->has('tarea_id')])>
+            </div>
+            @error('tarea_id')
+        <p class="mt-1 text-sm text-red-700">{{ $message }}</p>
+    @enderror
+        </div>
 
-  <div>
-    <label for="estado_validacion" class="mb-1 block text-sm font-medium text-gray-700">Estado de validación</label>
-    <select id="estado_validacion" name="estado_validacion"
-            class="w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
-      <option value="pendiente">Pendiente</option>
-      <option value="validada">Validada</option>
-      <option value="rechazada">Rechazada</option>
-      <option value="asignada">Asignada</option>
-    </select>
-  </div>
+        <div class="sm:col-span-2">
+            <label for="url" class="campo-etiqueta">Dirección</label>
+            <div class="campo-caja">
+                <i class="bi bi-link-45deg campo-icono" aria-hidden="true"></i>
+                <input type="url" id="url" name="url" value="{{ old('url', $evidencia['url']) }}" placeholder="https://..." class="campo-control"
+                 @class(['border-red-500' => $errors->has('url')])>
+            </div>
+            @error('url')
+        <p class="mt-1 text-sm text-red-700">{{ $message }}</p>
+    @enderror
+        </div>
 
-  <div class="flex space-x-3 margin-top-2">
-    <x-bookme.boton primario type="submit">
-      @isset($id)
-        Actualizar Evidencia
-      @else
-        Crear Evidencia
-      @endisset
-    </x-bookme.boton>
+        <div class="sm:col-span-2">
+            <label for="descripcion" class="campo-etiqueta">Descripción</label>
+            <div class="campo-caja campo-caja-texto">
+                <i class="bi bi-card-text campo-icono" aria-hidden="true"></i>
+                <textarea id="descripcion" name="descripcion" rows="4" class="campo-control">{{ old('descripcion', $evidencia['descripcion']) }}</textarea>
+            </div>
+            @error('descripcion')
+        <p class="mt-1 text-sm text-red-700">{{ $message }}</p>
+    @enderror
+        </div>
+
+        <div class="sm:col-span-2">
+            <label for="estado_validacion" class="campo-etiqueta">Estado de validación</label>
+            <div class="campo-caja">
+                <i class="bi bi-patch-check campo-icono" aria-hidden="true"></i>
+                <select id="estado_validacion" name="estado_validacion" class="campo-control">
+                    <option value="pendiente">Pendiente</option>
+                    <option value="validada">Validada</option>
+                    <option value="rechazada">Rechazada</option>
+                    <option value="asignada">Asignada</option>
+                </select>
+                <i class="bi bi-chevron-down campo-flecha" aria-hidden="true"></i>
+            </div>
+            @error('estado_validacion')
+        <p class="mt-1 text-sm text-red-700">{{ $message }}</p>
+    @enderror
+        </div>
+    </div>
+
+    <div class="formulario-pie">
+         <button type="submit" class="boton-primario">
+            <i class="bi bi-check2-circle" aria-hidden="true"></i>
+                Modificar evidencia
+        </button>
+    </div>
 </form>

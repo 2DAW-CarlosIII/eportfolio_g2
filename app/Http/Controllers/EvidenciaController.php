@@ -8,7 +8,7 @@ use Illuminate\View\View;
 use Illuminate\Validation\Rule;
 use Illuminate\Support\Facades\Validator;
 use App\Enums\EstadoValidacion;
-use App\Http\Requests\ProyectoRequest;
+use App\Http\Requests\EvidenciaRequest;
 
 
 class EvidenciaController extends Controller {
@@ -59,16 +59,16 @@ private array $evidencias = [
         return view('evidencias.edit', ['id' => $id, 'evidencia' => $this->evidencias[$id]]);
     }
 
-    public function store(ProyectoRequest $request){
+    public function store(EvidenciaRequest $request){
         $validos = $request->validated();
 
-        to_route('evidencias.index')->with('mensaje', 'Evidencia con id:' . $validos['tarea_id'] . ' creada correctamente.');
+        return redirect()->route('evidencias.index')->with('mensaje', 'Evidencia «' . $validos['descripcion'] . '» creada.');
     }
 
-    public function update(ProyectoRequest $request, int $id){
-
+    public function update(EvidenciaRequest $request, int $id){
+        abort_unless(isset($this->evidencias[$id]), 404);
         $validos = $request->validated();
 
-        to_route('evidencias.index')->with('mensaje', 'Evidencia con id:' . $validos['tarea_id'] . ' actualizada correctamente.');
+        return redirect()->route('evidencias.show', ['id' => $id])->with('mensaje', 'Evidencia «' . $validos['descripcion'] . '» actualizada.');
     }
 }
