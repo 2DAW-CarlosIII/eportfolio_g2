@@ -1551,7 +1551,7 @@ class CicloFormativoController extends Controller
     {
         $datos = $request->validated();
         return redirect()->route('ciclos-formativos.index')
-        ->with('mensaje', "Ciclo formativo " . $datos['nombre'] . " creado.");
+        ->with('mensaje', "Ciclo formativo «" . $datos['nombre'] . "» creado.");
 
         // Aquí, $datos solo contiene los campos validados.
     }
@@ -1563,6 +1563,6 @@ class CicloFormativoController extends Controller
         $datos = $request->validated();
         $this->ciclosFormativos[$id] = $datos;
         return redirect()->route('ciclos-formativos.show', ['id' => $id])
-        ->with('mensaje', "Ciclo formativo " . $datos['nombre'] . " actualizado.");
+        ->with('mensaje', "Ciclo formativo «" . $datos['nombre'] . "» actualizado.");
     }
 }
