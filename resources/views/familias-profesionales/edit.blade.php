@@ -1,6 +1,6 @@
 <x-layout>
     <div class="max-w-3xl mx-auto py-8 px-4">
-        <h1 class="text-2xl font-bold text-gray-900 mb-6">Editar familia profesional {{ $id }}</h1>
+        <h1 class="text-2xl font-bold text-gray-900 mb-6">Modificar Familia profesional {{ $id }}</h1>
 
         <form action="{{ route('familias-profesionales.update', $id) }}" method="POST" class="space-y-4">
             @csrf
