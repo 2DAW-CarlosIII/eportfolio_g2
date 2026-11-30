@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Http\Requests\ModuloFormativoRequest;
 use Illuminate\View\View;
 
 class ModuloFormativoController extends Controller
@@ -36,6 +37,23 @@ class ModuloFormativoController extends Controller
             'moduloFormativo' => $this->modulosFormativos[$id],
             'id' => $id,
         ]);
+    }
+
+    public function store(ModuloFormativoRequest $request)
+    {
+        $datos = $request->validated();
+        return redirect()->route('modulos-formativos.index')
+        ->with('mensaje', "Módulo formativo «" . $datos['nombre'] . "» creado.");
+
+    }
+
+    public function update(ModuloFormativoRequest $request, int $id)
+    {
+        abort_unless(isset($this->modulosFormativos[$id]), 404); 
+        $datos = $request->validated();
+        $this->modulosFormativos[$id] = $datos;
+        return redirect()->route('modulos-formativos.show', ['id' => $id])
+        ->with('mensaje', "Módulo formativo «" . $datos['nombre'] . "» actualizado.");
     }
 
     private $modulosFormativos = array(
