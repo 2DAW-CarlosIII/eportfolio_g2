@@ -1545,7 +1545,6 @@ class CicloFormativoController extends Controller
             'id' => $id,
         ]);
     }
-
     
     //STORE
     public function store(CicloFormativoRequest $request)
@@ -1555,5 +1554,15 @@ class CicloFormativoController extends Controller
         ->with('mensaje', "Ciclo formativo " . $datos['nombre'] . " creado.");
 
         // Aquí, $datos solo contiene los campos validados.
+    }
+
+    //UPDATE
+    public function update(CicloFormativoRequest $request, int $id)
+    {
+        abort_unless(isset($this->ciclosFormativos[$id]), 404); 
+        $datos = $request->validated();
+        $this->ciclosFormativos[$id] = $datos;
+        return redirect()->route('ciclos-formativos.show', ['id' => $id])
+        ->with('mensaje', "Ciclo formativo " . $datos['nombre'] . " actualizado.");
     }
 }
