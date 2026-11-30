@@ -21,7 +21,7 @@ class EvidenciaRequest extends FormRequest
         return [
             'estudiante_id' => ['required', 'integer', 'min:1'],
             'tarea_id' => ['required', 'integer', 'min:1'],
-            'url' => ['url', 'max:2048'],
+            'url' => ['url', 'required', 'max:2048'],
             'descripcion' => ['required', 'string'],
             'estado_validacion' => ['required', 'string', Rule::enum(EstadoValidacion::class)],
         ];
