@@ -1,4 +1,4 @@
-<x-layout :id="$id">
+<x-layout :id="$id" :titulo="'Modificar módulo formativo ' . $id">
     <x-formulario-modulos-formativos 
         :id="$id" 
         :moduloFormativo="$moduloFormativo" 

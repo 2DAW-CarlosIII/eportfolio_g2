@@ -1,4 +1,4 @@
-<x-layout>
+<x-layout titulo="Nuevo módulo formativo">
     <x-formulario-modulos-formativos
         :metodo="'POST'" 
         :textoBoton="'Añadir módulo formativo'" 
