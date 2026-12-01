@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Http\Requests\ModuloFormativoRequest;
 use Illuminate\View\View;
 
 class ModuloFormativoController extends Controller
@@ -10,15 +10,15 @@ class ModuloFormativoController extends Controller
 
     public function index(): View
     {
-        return view('modulos-formativos.index', ['modulosFormativos' => $this->modulosFormativos]);
+        return view('modulos-formativos.index', ['modulosFormativos' => $this->datosModulos()]);
     }
 
     public function show(string $id): View
     {
-        abort_unless(isset($this->modulosFormativos[$id]), 404);
+        abort_unless(isset($this->datosModulos()[$id]), 404);
 
         return view('modulos-formativos.show', [
-            'moduloFormativo' => $this->modulosFormativos[$id],
+            'moduloFormativo' => $this->datosModulos()[$id],
             'id' => $id,
         ]);
     }
@@ -28,12 +28,42 @@ class ModuloFormativoController extends Controller
         return view('modulos-formativos.create');
     }
 
+    public function store(ModuloFormativoRequest $request)
+    {
+        $modulos = $this->datosModulos();
+        $datos = $request->validated();
+        $id = empty($modulos) ? 0 : max(array_keys($modulos)) + 1;
+        $modulos[$id] = $datos;
+        session(['modulos_formativos' => $modulos]);
+
+        return redirect()->route('modulos-formativos.index')
+            ->with('mensaje', 'Módulo formativo «' . $datos['nombre'] . '» creado.');
+    }
+
+    public function update(ModuloFormativoRequest $request, string $id)
+    {
+        $modulos = $this->datosModulos();
+        abort_unless(isset($modulos[$id]), 404);
+
+        $datos = $request->validated();
+        $modulos[$id] = $datos;
+        session(['modulos_formativos' => $modulos]);
+
+        return redirect()->route('modulos-formativos.show', $id)
+            ->with('mensaje', 'Módulo formativo «' . $datos['nombre'] . '» actualizado.');
+    }
+
+    private function datosModulos(): array
+    {
+        return session('modulos_formativos', $this->modulosFormativos);
+    }
+
     public function edit(string $id): View
     {
-        abort_unless(isset($this->modulosFormativos[$id]), 404);
+        abort_unless(isset($this->datosModulos()[$id]), 404);
 
         return view('modulos-formativos.edit', [
-            'moduloFormativo' => $this->modulosFormativos[$id],
+            'moduloFormativo' => $this->datosModulos()[$id],
             'id' => $id,
         ]);
     }

@@ -15,6 +15,8 @@ Route::controller(ModuloFormativoController::class)
         Route::get('show/{id}', 'show')->whereNumber('id')->name('show');
 
         Route::get('create', 'create')->name('create');
+        Route::post('/', 'store')->name('store');
 
         Route::get('edit/{id}', 'edit')->whereNumber('id')->name('edit');
+        Route::put('edit/{id}', 'update')->whereNumber('id')->name('update');
     });
