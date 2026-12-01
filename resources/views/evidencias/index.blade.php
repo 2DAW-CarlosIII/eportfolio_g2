@@ -1,4 +1,3 @@
-@props(['evidencias', 'id'])
 
 <x-layout titulo="Listado de evidencias">
     <p>Aquí aparecerá el listado de evidencias.</p>
@@ -11,4 +10,7 @@
     @empty
         <p>No hay evidencias disponibles.</p>
     @endforelse
+    <x-bookme.boton :href="route('evidencias.create')" primario>
+        Crear nueva evidencia
+    </x-bookme.boton>
 </x-layout>
