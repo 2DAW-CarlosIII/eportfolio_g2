@@ -3,6 +3,6 @@
 
     <form method="POST" action="{{ route('modulos-formativos.store') }}" class="max-w-2xl space-y-4">
         @csrf
-        @include('modulos-formativos._form', ['moduloFormativo' => [], 'centroPorDefecto' => config('eportfolio.centro'), 'textoBoton' => 'Añadir módulo formativo'])
+        @include('components.form', ['moduloFormativo' => [], 'centroPorDefecto' => config('eportfolio.centro'), 'textoBoton'  => 'Añadir módulo formativo'])
     </form>
 </x-layout>
