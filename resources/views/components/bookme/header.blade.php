@@ -22,11 +22,21 @@
             </ul>
         </nav>
         <div class="flex ml-0 md:ml-auto gap-2 md:gap-8 items-center">
-            <a href={{ url('/') }} class="text-sm md:text-base hover:text-orange-500">Demo</a>
-            <a href={{ url('/') }}
-                class="text-sm md:text-base bg-orange-500 rounded text-white font-bold py-2 px-6 hover:bg-orange-600">Login
-                /
-                Sign up</a>
+            @auth
+                <span class="text-gray-600">{{ auth()->user()->name }}</span>
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button type="submit" class="text-gray-600 hover:text-gray-900">Salir</button>
+                </form>
+            @endauth
+
+            @guest
+            
+                <a href="{{ route('login') }}" class="text-gray-600 hover:text-gray-900">Entrar</a>
+                <x-bookme.boton primario :href="route('register')" >
+                    Registrarse
+                </x-bookme.boton>
+            @endguest
         </div>
     </div>
 </header>
