@@ -3,11 +3,11 @@
         <x-bookme.logo />    
         <nav>
             <ul class="flex gap-4 text-sm md:text-base">
-            <li>
-                <a href="{{ route('familias-profesionales.index') }}" class="hover:text-orange-500">
-                    Familias profesionales
-                </a>
-            </li>
+                <li>
+                    <a href="{{ route('familias-profesionales.index') }}" class="hover:text-orange-500">
+                        Familias profesionales
+                    </a>
+                </li>
                 <li>
                     <a href="{{ route('ciclos-formativos.index') }}" class="hover:text-orange-500">
                         Ciclos formativos
@@ -22,11 +22,22 @@
             </ul>
         </nav>
         <div class="flex ml-0 md:ml-auto gap-2 md:gap-8 items-center">
-            <a href={{ url('/') }} class="text-sm md:text-base hover:text-orange-500">Demo</a>
-            <a href={{ url('/') }}
-                class="text-sm md:text-base bg-orange-500 rounded text-white font-bold py-2 px-6 hover:bg-orange-600">Login
-                /
-                Sign up</a>
+            @guest
+                <a href="{{ route('login') }}" class="text-sm md:text-base hover:text-orange-500">Entrar</a>
+                <a href="{{ route('register') }}"
+                    class="text-sm md:text-base bg-orange-500 rounded text-white font-bold py-2 px-6 hover:bg-orange-600">Registrarse</a>
+            @endguest
+
+            @auth
+                <span class="text-sm md:text-base font-semibold">{{ Auth::user()->name }}</span>
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button type="submit"
+                        class="text-sm md:text-base bg-orange-500 rounded text-white font-bold py-2 px-6 hover:bg-orange-600">
+                        Salir
+                    </button>
+                </form>
+            @endauth
         </div>
     </div>
 </header>
