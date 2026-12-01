@@ -1,4 +1,3 @@
-@props(['evidencias', 'id'])
 
 <x-layout titulo="Listado de evidencias">
     <p>Aquí aparecerá el listado de evidencias.</p>
@@ -7,8 +6,11 @@
         $id = $loop->index;
     @endphp
         
-        <x-tarjeta :id="$id" :evidencia="$evidencia" />
+        <x-tarjeta-evidencia-listado :id="$id" :evidencia="$evidencia" />
     @empty
         <p>No hay evidencias disponibles.</p>
     @endforelse
+    <x-bookme.boton :href="route('evidencias.create')" primario>
+        Crear nueva evidencia
+    </x-bookme.boton>
 </x-layout>
