@@ -1,8 +1,15 @@
 <x-layout titulo="Nuevo módulo formativo">
-    <h1 class="mb-6 text-3xl font-bold">Nuevo módulo formativo</h1>
-
-    <form method="POST" action="{{ route('modulos-formativos.store') }}" class="max-w-2xl space-y-4">
+    <form method="POST" action="{{ route('modulos-formativos.store') }}" class="formulario">
         @csrf
+
+        <div class="formulario-cabecera">
+            <span class="formulario-icono"><i class="bi bi-book" aria-hidden="true"></i></span>
+            <div>
+                <p class="formulario-titulo">Datos del módulo formativo</p>
+                <p class="formulario-subtitulo">Rellena los campos para registrar un nuevo módulo formativo.</p>
+            </div>
+        </div>
+
         @include('components.form', ['moduloFormativo' => [], 'centroPorDefecto' => config('eportfolio.centro'), 'textoBoton'  => 'Añadir módulo formativo'])
     </form>
 </x-layout>
