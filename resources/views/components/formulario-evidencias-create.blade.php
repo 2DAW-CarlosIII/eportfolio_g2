@@ -14,8 +14,8 @@
             <label for="estudiante_id" class="campo-etiqueta">Estudiante</label>
             <div class="campo-caja">
                 <i class="bi bi-person-badge campo-icono" aria-hidden="true"></i>
-                <input type="number" id="estudiante_id" name="estudiante_id" min="1" class="campo-control"
-                 @class(['border-red-500' => $errors->has('estudiante_id')])>
+                <input type="number" id="estudiante_id" name="estudiante_id" min="1"
+                 @class(['campo-control', 'border-red-500' => $errors->has('estudiante_id')])>
             </div>
             @error('estudiante_id')
         <p class="mt-1 text-sm text-red-700">{{ $message }}</p>
@@ -26,8 +26,8 @@
             <label for="tarea_id" class="campo-etiqueta">Tarea</label>
             <div class="campo-caja">
                 <i class="bi bi-list-check campo-icono" aria-hidden="true"></i>
-                <input type="number" id="tarea_id" name="tarea_id" min="1" class="campo-control"
-                 @class(['border-red-500' => $errors->has('tarea_id')])>
+                <input type="number" id="tarea_id" name="tarea_id" min="1"
+                 @class(['campo-control', 'border-red-500' => $errors->has('tarea_id')])>
             </div>
             @error('tarea_id')
         <p class="mt-1 text-sm text-red-700">{{ $message }}</p>
@@ -38,8 +38,8 @@
             <label for="url" class="campo-etiqueta">Dirección</label>
             <div class="campo-caja">
                 <i class="bi bi-link-45deg campo-icono" aria-hidden="true"></i>
-                <input type="url" id="url" name="url" placeholder="https://..." class="campo-control"
-                 @class(['border-red-500' => $errors->has('url')])>
+                <input type="url" id="url" name="url" placeholder="https://..."
+                 @class(['campo-control', 'border-red-500' => $errors->has('url')])>
             </div>
             @error('url')
         <p class="mt-1 text-sm text-red-700">{{ $message }}</p>
@@ -50,7 +50,7 @@
             <label for="descripcion" class="campo-etiqueta">Descripción</label>
             <div class="campo-caja campo-caja-texto">
                 <i class="bi bi-card-text campo-icono" aria-hidden="true"></i>
-                <textarea id="descripcion" name="descripcion" rows="4" class="campo-control"></textarea>
+                <textarea id="descripcion" name="descripcion" rows="4" @class(['campo-control', 'border-red-500' => $errors->has('descripcion')])></textarea>
             </div>
             @error('descripcion')
         <p class="mt-1 text-sm text-red-700">{{ $message }}</p>
@@ -61,7 +61,7 @@
             <label for="estado_validacion" class="campo-etiqueta">Estado de validación</label>
             <div class="campo-caja">
                 <i class="bi bi-patch-check campo-icono" aria-hidden="true"></i>
-                <select id="estado_validacion" name="estado_validacion" class="campo-control">
+                <select id="estado_validacion" name="estado_validacion" @class(['campo-control', 'border-red-500' => $errors->has('estado_validacion')])>
                     <option value="pendiente">Pendiente</option>
                     <option value="validada">Validada</option>
                     <option value="rechazada">Rechazada</option>

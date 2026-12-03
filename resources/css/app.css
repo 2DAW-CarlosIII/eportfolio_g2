@@ -93,7 +93,7 @@
     }
 
     select.campo-control {
-        @apply cursor-pointer pr-10;
+        @apply cursor-pointer bg-none pr-10;
     }
 
     .boton-primario {
