@@ -21,12 +21,18 @@
                 </li>
             </ul>
         </nav>
-        <div class="flex ml-0 md:ml-auto gap-2 md:gap-8 items-center">
-            <a href={{ url('/') }} class="text-sm md:text-base hover:text-orange-500">Demo</a>
-            <a href={{ url('/') }}
-                class="text-sm md:text-base bg-orange-500 rounded text-white font-bold py-2 px-6 hover:bg-orange-600">Login
-                /
-                Sign up</a>
-        </div>
+              @auth
+    <span class="text-sm md:text-base bg-orange-500 rounded text-white font-bold py-2 px-6 hover:bg-orange-600">{{ auth()->user()->name }}</span>
+    <form method="POST" action="{{ route('logout') }}">
+        @csrf
+        <button type="submit" class="text-sm md:text-base bg-orange-500 rounded text-white font-bold py-2 px-6 hover:bg-orange-600">Salir</button>
+    </form>
+@endauth
+
+@guest
+    <a href="{{ route('login') }}" class="text-sm md:text-base bg-orange-500 rounded text-white font-bold py-2 px-6 hover:bg-orange-600">Entrar</a>
+    <a href="{{ route('register') }}" class="text-sm md:text-base bg-orange-500 rounded text-white font-bold py-2 px-6 hover:bg-orange-600">Registrarse</a>
+@endguest
+      
     </div>
 </header>
