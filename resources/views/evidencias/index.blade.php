@@ -10,7 +10,9 @@
     @empty
         <p>No hay evidencias disponibles.</p>
     @endforelse
-    <x-bookme.boton :href="route('evidencias.create')" primario>
-        Crear nueva evidencia
-    </x-bookme.boton>
+    @auth
+        <x-bookme.boton :href="route('evidencias.create')" primario>
+            Crear nueva evidencia
+        </x-bookme.boton>
+    @endauth
 </x-layout>
