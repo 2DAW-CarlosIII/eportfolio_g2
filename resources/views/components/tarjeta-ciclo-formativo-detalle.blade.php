@@ -16,9 +16,12 @@
         <p><strong>Descripción</strong> {{ $cicloFormativo['descripcion'] }}</p>
 
         <div class="flex gap-3 pt-2">
-            <x-bookme.boton primario :href="route('ciclos-formativos.edit', $id)">
-                Editar Ciclo Formativo
-            </x-bookme.boton>
+            @auth
+                <x-bookme.boton primario :href="route('ciclos-formativos.edit', $id)">
+                    Editar Ciclo Formativo
+                </x-bookme.boton>
+            @endauth
+
             <x-bookme.boton :href="route('ciclos-formativos.index')" alt>
                 Volver al listado
             </x-bookme.boton>
