@@ -2,7 +2,7 @@
 <x-layout :titulo="'Modificar ciclo formativo ' . $id">
     <x-formulario-ciclos-formativos 
         :id="$id"
-        :cicloformativo="$cicloFormativo"
+        :ciclo-formativo="$cicloFormativo"
         :metodo="'PUT'"
         :textoBoton="'Modificar ciclo formativo'" 
         :route="route('ciclos-formativos.update', $id)"
