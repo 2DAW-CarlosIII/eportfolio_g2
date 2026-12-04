@@ -13,9 +13,11 @@
     </p>
 
     <div class="mt-6 pt-4 border-t border-gray-200 flex gap-3">
-        <x-bookme.boton primario href="{{ route('familias-profesionales.edit', ['id' => $id]) }}">
-            Editar
-        </x-bookme.boton>
+        @auth
+            <x-bookme.boton primario href="{{ route('familias-profesionales.edit', ['id' => $id]) }}">
+                Editar
+            </x-bookme.boton>
+        @endauth
 
         <x-bookme.boton href="{{ route('familias-profesionales.index') }}">
             Volver al listado
