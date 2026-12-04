@@ -3,7 +3,7 @@
         :metodo="'POST'" 
         :textoBoton="'Añadir módulo formativo'" 
         :route="route('modulos-formativos.store')" 
-        :titulo="'Crear módulo formativo'"
+        :titulo="'Nuevo módulo formativo'"
         :subtitulo="'Rellena los campos y pulsa el botón para crear el módulo.'"
         />
 </x-layout>

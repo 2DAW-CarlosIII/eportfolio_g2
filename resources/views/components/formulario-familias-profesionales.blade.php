@@ -1,7 +1,13 @@
-@props(['id', 'familia'])
-<form action="{{ route('familias-profesionales.update', $id) }}" method="POST" class="formulario">
+@props(['id' => null,
+    'familia' => [],
+    'metodo' => 'POST',
+    'textoBoton',
+    'route',
+    'titulo' => 'Familias profesionales',
+    'subtitulo' => '',])
+<form action="{{ $route }}" method="POST" class="formulario">
     @csrf
-    @method('PUT')
+    @method($metodo)
 
     <div class="formulario-cabecera">
         <span class="formulario-icono"><i class="bi bi-pencil-square" aria-hidden="true"></i></span>
@@ -16,7 +22,7 @@
             <label for="codigo" class="campo-etiqueta">Código</label>
             <div class="campo-caja">
                 <i class="bi bi-hash campo-icono" aria-hidden="true"></i>
-                <input type="text" name="codigo" id="codigo" value="{{ old('codigo', $familia['codigo']) }}"
+                <input type="text" name="codigo" id="codigo" value="{{ old('codigo', $familia['codigo'] ?? '') }}"
                     @class(['campo-control', 'border-red-500' => $errors->has('codigo')])>
             </div>
             @error('codigo')
@@ -28,7 +34,7 @@
             <label for="nombre" class="campo-etiqueta">Nombre</label>
             <div class="campo-caja">
                 <i class="bi bi-type campo-icono" aria-hidden="true"></i>
-                <input type="text" name="nombre" id="nombre" value="{{ old('nombre', $familia['nombre']) }}"
+                <input type="text" name="nombre" id="nombre" value="{{ old('nombre', $familia['nombre'] ?? '') }}"
                     @class(['campo-control', 'border-red-500' => $errors->has('nombre')])>
             </div>
             @error('nombre')
@@ -52,7 +58,7 @@
     <div class="formulario-pie">
         <button type="submit" class="boton-primario">
             <i class="bi bi-check2-circle" aria-hidden="true"></i>
-            Modificar familia profesional
+            {{ $textoBoton }}
         </button>
     </div>
 </form>

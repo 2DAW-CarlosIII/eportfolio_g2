@@ -5,7 +5,7 @@
         :metodo="'PUT'" 
         :textoBoton="'Modificar módulo formativo'"
         :route="route('modulos-formativos.update', $id)"
-        :titulo="'Editar módulo formativo'"
+        :titulo="'Modificar módulo formativo ' . $id"
         :subtitulo="'Cambia los datos que necesites y guarda los cambios.'"
     />
 </x-layout>
