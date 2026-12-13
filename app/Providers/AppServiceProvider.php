@@ -11,7 +11,13 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        // Issue 1: evidencias
+
+        // Issue 2: familias profesionales
+
+        // Issue 3: ciclos formativos
+
+        // Issue 4: módulos formativos
     }
 
     /**
