@@ -58,7 +58,6 @@ class EvidenciaController extends Controller {
     }
 
     public function update(EvidenciaRequest $request, int $id){
-        abort_unless(isset($this->evidencias[$id]), 404);
         $validos = $request->validated();
 
         $evidencia = Evidencia::findOrFail($id);
