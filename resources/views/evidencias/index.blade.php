@@ -1,6 +1,8 @@
 
 <x-layout titulo="Listado de evidencias">
     <p>Aquí aparecerá el listado de evidencias.</p>
+    <p>{{ $evidencias->count() }} evidencias</p>
+    <x-boton-filtros />
     @forelse ($evidencias as $evidencia)
     @php
         $id = $loop->index;
