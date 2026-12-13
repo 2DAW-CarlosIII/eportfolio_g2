@@ -11,7 +11,7 @@
 
     <ul class="grid gap-4 sm:grid-cols-2">
         @forelse ($ciclosFormativos as $id => $cicloFormativo)
-            <x-tarjeta-ciclo-formativo-listado :cicloFormativo="$cicloFormativo" :id="$id" />
+            <x-tarjeta-ciclo-formativo-listado :cicloFormativo="$cicloFormativo" :id="$cicloFormativo->id" />
         @empty
             <li>Todavía no hay Ciclos Formativos.</li>
         @endforelse
