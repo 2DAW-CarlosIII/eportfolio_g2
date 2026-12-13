@@ -45,7 +45,6 @@ class EvidenciaController extends Controller {
 
      public function edit(int $id): View
     {
-        abort_unless(isset($this->evidencias[$id]), 404);
 
         $evidencia = Evidencia::findOrFail($id);
 
