@@ -1,4 +1,5 @@
 @props(['id' => null,
+    'codigoCiclo' => '',
     'moduloFormativo' => [],
     'metodo' => 'POST',
     'textoBoton',
@@ -22,7 +23,7 @@
             <label for="codigo_ciclo" class="campo-etiqueta">Código del ciclo</label>
             <div class="campo-caja">
                 <i class="bi bi-journal-code campo-icono" aria-hidden="true"></i>
-                <input type="text" id="codigo_ciclo" name="codigo_ciclo" value="{{ old('codigo_ciclo', $moduloFormativo['codigo_ciclo'] ?? '') }}"
+                <input type="text" id="codigo_ciclo" name="codigo_ciclo" value="{{ old('codigo_ciclo', $codigoCiclo) }}"
                     @class(['campo-control', 'border-red-500' => $errors->has('codigo_ciclo')])>
             </div>
             @error('codigo_ciclo')

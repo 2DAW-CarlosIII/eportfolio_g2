@@ -10,9 +10,13 @@
    @endauth
 
 
+   <div class="mb-4">
+       <p><strong>{{ $totalModulos }}</strong> módulos · <strong>{{ number_format($totalHoras, 0, '', '') }}</strong> horas totales</p>
+   </div>
+
    <ul class="grid gap-4 sm:grid-cols-2">
-       @forelse ($modulosFormativos as $id => $moduloFormativo)
-           <x-tarjeta-modulo-formativo-listado :moduloFormativo="$moduloFormativo" :id="$id" />
+       @forelse ($modulosFormativos as $moduloFormativo)
+           <x-tarjeta-modulo-formativo-listado :moduloFormativo="$moduloFormativo" :id="$moduloFormativo->id" />
        @empty
            <li>Todavía no hay Módulos formativos.</li>
        @endforelse

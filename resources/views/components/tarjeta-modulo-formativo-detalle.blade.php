@@ -1,4 +1,4 @@
-@props(['moduloFormativo', 'id'])
+@props(['moduloFormativo', 'codigoCiclo' => null, 'id'])
 
 <div class="w-full max-w-2xl rounded-lg bg-white p-4 shadow ">
   <div class="space-y-3 sm:col-span-2 border-2 border-black-200 rounded-lg p-4  ">
@@ -6,7 +6,7 @@
           <a href="{{ route('modulos-formativos.show', $id) }}"> {{ $moduloFormativo['nombre'] }}</a>
       </h2>
       <p><strong>Código</strong> {{ $moduloFormativo['codigo'] }}</p>
-      <p><strong>Código Ciclo Formativo</strong> {{ $moduloFormativo['codigo_ciclo'] }}</p>
+      <p><strong>Código Ciclo Formativo</strong> {{ $codigoCiclo }}</p>
       <p><strong>Horas Totales</strong> {{ $moduloFormativo['horas_totales'] }}</p>
       <p><strong>Curso Escolar</strong> {{ $moduloFormativo['curso_escolar'] }}</p>
       <p><strong>Centro</strong> {{ $moduloFormativo['centro'] }}</p>
