@@ -1,12 +1,11 @@
 
 <x-layout titulo="Listado de evidencias">
     <p>Aquí aparecerá el listado de evidencias.</p>
+    <p>{{ $evidencias->count() }} evidencias</p>
+    <x-boton-filtros />
     @forelse ($evidencias as $evidencia)
-    @php
-        $id = $loop->index;
-    @endphp
         
-        <x-tarjeta-evidencia-listado :id="$id" :evidencia="$evidencia" />
+        <x-tarjeta-evidencia-listado :id="$evidencia->id" :evidencia="$evidencia" />
     @empty
         <p>No hay evidencias disponibles.</p>
     @endforelse
