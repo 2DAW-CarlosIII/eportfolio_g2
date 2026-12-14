@@ -1,5 +1,7 @@
 @props(['id' => null,
     'cicloFormativo' => [],
+    // Familia profesional asociada al ciclo formativo, para poder mostrar su código
+    'familiaProfesional' => null,
     'metodo' => 'POST',
     'textoBoton',
     'route',
@@ -22,7 +24,8 @@
             <label for="codigo_familia" class="campo-etiqueta">Código de familia</label>
             <div class="campo-caja">
                 <i class="bi bi-diagram-3 campo-icono" aria-hidden="true"></i>
-                <input type="text" name="codigo_familia" id="codigo_familia" value="{{ old('codigo_familia', $cicloFormativo['codigo_familia'] ?? '') }}"
+                <!--$familiaProfesional->codigo: Muestra el código de la familia profesional asociada al ciclo formativo, si existe -->
+                <input type="text" name="codigo_familia" id="codigo_familia" value="{{ old('codigo_familia', $familiaProfesional->codigo ?? '') }}"
                     @class(['campo-control', 'border-red-500' => $errors->has('codigo_familia')])>
             </div>
             @error('codigo_familia')

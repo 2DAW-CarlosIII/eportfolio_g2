@@ -1,4 +1,4 @@
-@props(['cicloFormativo', 'id'])
+@props(['cicloFormativo', 'id', 'familiaProfesional'])
 
 <div class="w-full max-w-2xl rounded-lg bg-white p-4 shadow">
     <div class="space-y-3 sm:col-span-2 border-2 border-black-200 rounded-lg p-4  ">
@@ -6,7 +6,8 @@
             <a href="{{ route('ciclos-formativos.show', $id) }}"> {{ $cicloFormativo['nombre'] }}</a>
         </h2>
         <p><strong>Código</strong> {{ $cicloFormativo['codigo'] }}</p>
-        <p><strong>Familia Profesional</strong> {{ $cicloFormativo['codigo_familia'] }}</p>
+        <!--$familiaProfesional->codigo: Muestra el código de la familia profesional asociada al ciclo formativo-->
+        <p><strong>Familia Profesional</strong> {{ $familiaProfesional->codigo }}</p>
         <div @class([
             'font-bold',
             'text-blue-700' => $cicloFormativo['grado'] === 'basico',
