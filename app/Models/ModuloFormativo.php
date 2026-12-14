@@ -15,4 +15,9 @@ class ModuloFormativo extends Model
         'horas_totales',
         'curso_escolar',
     ];
+
+    public function estudiantes()
+    {
+        return $this->belongsToMany(User::class, 'matriculas', 'modulo_formativo_id', 'estudiante_id');
+    }
 }
