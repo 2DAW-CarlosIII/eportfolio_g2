@@ -1,7 +1,7 @@
 <x-layout :id="$id">
     <x-formulario-modulos-formativos 
         :id="$id" 
-        :moduloFormativo="$moduloFormativo" 
+        :moduloFormativo="$moduloFormativo" :codigoCiclo="$codigoCiclo" 
         :metodo="'PUT'" 
         :textoBoton="'Modificar módulo formativo'"
         :route="route('modulos-formativos.update', $id)"
