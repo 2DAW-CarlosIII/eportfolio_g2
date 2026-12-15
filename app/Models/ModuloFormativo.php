@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\belongsToMany;
 
 class ModuloFormativo extends Model
 {
@@ -15,4 +16,9 @@ class ModuloFormativo extends Model
         'horas_totales',
         'curso_escolar',
     ];
+
+    public function estudiantes(): belongsToMany
+    {
+        return $this->belongsToMany(User::class, 'matriculas', 'modulo_formativo_id', 'estudiante_id')->withTimestamps();
+    }
 }
