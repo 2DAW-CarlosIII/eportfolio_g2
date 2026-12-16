@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 
 #[Fillable(['name', 'email', 'password'])]
@@ -32,7 +32,7 @@ class User extends Authenticatable
         ];
     }
 
-    public function modulosMatriculados(): belongsToMany
+    public function modulosMatriculados(): BelongsToMany
     {
         return $this->belongsToMany(ModuloFormativo::class, 'matriculas', 'estudiante_id', 'modulo_formativo_id')->withTimestamps();
     }

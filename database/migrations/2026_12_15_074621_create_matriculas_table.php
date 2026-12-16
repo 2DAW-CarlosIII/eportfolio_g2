@@ -13,8 +13,8 @@ return new class extends Migration
     {
         Schema::create('matriculas', function (Blueprint $table) {
             $table->id();
-            $table->foreign('estudiante_id')->references('id')->on('users')->constrained()->cascadeOnDelete();
-            $table->foreign('modulo_formativo_id')->references('id')->on('modulos_formativos')->constrained()->cascadeOnDelete();
+            $table->foreignId('estudiante_id')->constrained('users')->cascadeOnDelete();
+            $table->foreignId('modulo_formativo_id')->constrained('modulos_formativos')->cascadeOnDelete();
             $table->timestamps();
 
             $table->unique(['estudiante_id', 'modulo_formativo_id']);

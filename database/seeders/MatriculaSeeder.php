@@ -4,6 +4,9 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use App\Models\User;
+use App\Models\ModuloFormativo;
+use App\Models\CicloFormativo;
 
 class MatriculaSeeder extends Seeder
 {
@@ -16,24 +19,14 @@ class MatriculaSeeder extends Seeder
         //aqui se pdoría usar un méeetodo del modelo de ciclo formativo para obtener los modulos formativos de ese ciclo formativo
         $ciclo = CicloFormativo::where('codigo', 'DAPW3')->first();
 
-        $modulos1 = ModuloFormativo::where('codigo', $ciclo->id)->where('curso_escolar', 'PRIMERO')->pluck('id');
-        $modulos2 = ModuloFormativo::where('codigo', $ciclo->id)->where('curso_escolar', 'SEGUNDO')->pluck('id');
+        $modulos1 = ModuloFormativo::where('ciclo_formativo_id', $ciclo->id)->where('curso_escolar', 'PRIMERO')->pluck('id');
+        $modulos2 = ModuloFormativo::where('ciclo_formativo_id', $ciclo->id)->where('curso_escolar', 'SEGUNDO')->pluck('id');
 
 
-        //Contar el número de estudiantes en la base de datos para asignarle el curso en el for siguiente
-        $estudiantes = User::where('rol', 'estudiante')->count();
-
-        //Asignar los modulos formativos a los estudiantes
-        for ($i = 1; $i <= $estudiantes; $i++) {
-            $user = User::find($i);
-            if ($user) {
-                if ($i == 1) {
-                    $user->modulosMatriculados()->attach($modulos2);
-                } else {
-                    $user->modulosMatriculados()->attach($modulos1);
-                }
-            }
-        }
+        $user = User::find(1)->modulosMatriculados()->attach($modulos2);
+        $user = User::find(2)->modulosMatriculados()->attach($modulos1);
+        $user = User::find(3)->modulosMatriculados()->attach($modulos1);
+        $user = User::find(4)->modulosMatriculados()->attach($modulos1);
 
     }
 }
