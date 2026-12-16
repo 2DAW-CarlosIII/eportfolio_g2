@@ -13,4 +13,14 @@ class Evidencia extends Model
         'descripcion',
         'estado_validacion',
     ];
+
+    public function estudiante()
+    {
+        return $this->belongsTo(User::class, 'estudiante_id');
+    }
+
+    public function tarea()
+    {
+        return $this->belongsTo(Tarea::class, 'tarea_id');
+    }
 }
