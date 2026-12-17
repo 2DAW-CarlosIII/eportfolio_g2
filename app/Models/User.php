@@ -34,4 +34,10 @@ class User extends Authenticatable
     {
         return $this->belongsToMany(ModuloFormativo::class, 'matriculas', 'estudiante_id', 'modulo_formativo_id');
     }
+
+    public function evidencias()
+    {
+        return $this->hasMany(Evidencia::class, 'estudiante_id');
+    }
+
 }

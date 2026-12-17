@@ -1,7 +1,11 @@
+@props(['evidencia', 'id'])
+
+
 <div class="space-y-3 sm:col-span-2 border-2 border-black-200 rounded-lg p-4">
     <h2 class="text-2xl font-semibold">
         Evidencia:
     </h2>
+    <p><strong>Nombre del estudiante:</strong> {{ $evidencia->estudiante->name ?? 'No asignado' }}</p>
     <p><strong>Descripción:</strong> {{ $evidencia['descripcion'] }}</p>
     @if (\App\Enums\EstadoValidacion::tryFrom($evidencia['estado_validacion'] ?? '') === null)
         <p style="color:red; font-weight:bold">ESTADO DE VALIDACION INCORRECTO</p>

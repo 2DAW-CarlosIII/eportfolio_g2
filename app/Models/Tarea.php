@@ -21,4 +21,9 @@ class Tarea extends Model
             'activo' => 'boolean',
         ];
     }
+
+    public function evidencias()
+    {
+        return $this->hasMany(Evidencia::class, 'tarea_id');
+    }
 }
