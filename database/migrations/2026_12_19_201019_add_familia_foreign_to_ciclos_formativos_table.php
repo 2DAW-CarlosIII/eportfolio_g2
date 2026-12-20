@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::table('ciclos_formativos', function (Blueprint $table) {
             $table->foreign('familia_profesional_id')->references('id')->on('familias_profesionales')->cascadeOnDelete();
+            $table->enum('grado', ['basico', 'medio', 'superior'])->change();
         });
     }
 
