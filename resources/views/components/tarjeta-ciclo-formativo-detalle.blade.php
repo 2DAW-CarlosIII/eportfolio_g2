@@ -7,7 +7,7 @@
         </h2>
         <p><strong>Código</strong> {{ $cicloFormativo['codigo'] }}</p>
         <!--$familiaProfesional->codigo: Muestra el código de la familia profesional asociada al ciclo formativo-->
-        <p><strong>Familia Profesional</strong> {{ $familiaProfesional->codigo }}</p>
+        <p><strong>Familia Profesional</strong> {{ $familiaProfesional->codigo }} - {{ $familiaProfesional->nombre }}</p>
         <div @class([
             'font-bold',
             'text-blue-700' => $cicloFormativo['grado'] === 'basico',
@@ -15,6 +15,15 @@
             'text-orange-700' => $cicloFormativo['grado'] === 'superior',
         ])>{{ $cicloFormativo['grado'] }}</div>
         <p><strong>Descripción</strong> {{ $cicloFormativo['descripcion'] }}</p>
+
+        <strong>Módulos asignados</strong>
+        <ul class="grid gap-4 sm:grid-cols-2">
+            @forelse ($cicloFormativo->modulos as $modulo)
+                <li> {{ $modulo->nombre }}</li>
+            @empty
+                <li>No hay módulos asignados.</li>
+            @endforelse
+        </ul>
 
         <div class="flex gap-3 pt-2">
             @auth

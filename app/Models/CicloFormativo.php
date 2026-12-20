@@ -3,6 +3,8 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class CicloFormativo extends Model
 {
@@ -14,4 +16,14 @@ class CicloFormativo extends Model
         'nombre',
         'grado',
     ];
+
+    public function familia(): BelongsTo
+    {
+        return $this->belongsTo(FamiliaProfesional::class, 'familia_profesional_id');
+    }
+
+    public function modulos(): HasMany
+    {
+        return $this->hasMany(ModuloFormativo::class);
+    }
 }

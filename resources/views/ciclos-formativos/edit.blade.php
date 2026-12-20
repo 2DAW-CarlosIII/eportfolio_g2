@@ -4,7 +4,7 @@
         :id="$id"
         :ciclo-formativo="$cicloFormativo"
         {{-- Le pasamos la familia para usar su código, igual que en show --}}
-        :familia-profesional="$familiaProfesional"
+        :familia-profesional="$cicloFormativo->familia"
         :metodo="'PUT'"
         :textoBoton="'Modificar ciclo formativo'" 
         :route="route('ciclos-formativos.update', $id)"

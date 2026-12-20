@@ -13,7 +13,7 @@ class CicloFormativoController extends Controller
     //INDEX
     public function index(Request $request)
     {
-        $consulta = CicloFormativo::orderBy('nombre');
+        $consulta = CicloFormativo::with('familia')->orderBy('nombre');
 
         if ($request->filled('grado')) {
             $consulta->where('grado', $request->input('grado'));
@@ -25,14 +25,14 @@ class CicloFormativoController extends Controller
     //SHOW
     public function show(int $id)
     {
-        $cicloFormativo = CicloFormativo::findOrFail($id);
+        $cicloFormativo = CicloFormativo::with(['familia', 'modulos'])->findOrFail($id);
+
         //Busca la familia profesional asociada al ciclo formativo para poder mostrar el código de la familia profesional
-        $familiaProfesional = FamiliaProfesional::find($cicloFormativo->familia_profesional_id);
+        //$familiaProfesional = FamiliaProfesional::find($cicloFormativo->familia_profesional_id);
 
         return view('ciclos-formativos.show', [
             'cicloFormativo' => $cicloFormativo,
             'id' => $cicloFormativo->id,
-            'familiaProfesional' => $familiaProfesional,
         ]);
     }
 
@@ -45,14 +45,13 @@ class CicloFormativoController extends Controller
     //EDIT
     public function edit(int $id)
     {
-        $cicloFormativo = CicloFormativo::findOrFail($id);
+        $cicloFormativo = CicloFormativo::with('familia')->findOrFail($id);
         //Busca la familia profesional asociada al ciclo formativo para poder mostrar el código de la familia profesional
-        $familiaProfesional = FamiliaProfesional::find($cicloFormativo->familia_profesional_id);
+        //$familiaProfesional = FamiliaProfesional::find($cicloFormativo->familia_profesional_id);
 
         return view('ciclos-formativos.edit', [
             'cicloFormativo' => $cicloFormativo,
             'id' => $cicloFormativo->id,
-            'familiaProfesional' => $familiaProfesional,
         ]);
     }
     
