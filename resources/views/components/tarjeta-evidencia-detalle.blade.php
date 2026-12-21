@@ -1,7 +1,10 @@
 
 <div class="space-y-3 sm:col-span-2 border-2 border-black-200 rounded-lg p-4">
     <h2 class="text-2xl font-semibold">
-        EVIDENCIA ESTUDIANTE ID: {{ $evidencia['estudiante_id'] }} - TAREA ID: {{ $evidencia['tarea_id'] }}
+       Nombre del estudiante: {{ $evidencia->estudiante->name ?? 'No asignado' }}
+    </h2>
+    <h2 class="text-2xl font-semibold">
+        Observaciones: {{ $evidencia->tarea->observaciones ?? 'No hay observaciones' }}
     </h2>
     <p><strong>Descripción:</strong> {{ $evidencia['descripcion'] }}</p>
     <p><strong>URL:</strong> <a href="{{ $evidencia['url'] }}" target="_blank">{{ $evidencia['url'] }}</a></p>

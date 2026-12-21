@@ -19,13 +19,14 @@ class EvidenciaController extends Controller {
 
     public function index(Request $request): View
     {
-        $consulta = Evidencia::query();
+        $consulta = Evidencia::with('estudiante');
 
         if ($request->filled('estado')) {
             $consulta->where('estado_validacion', $request->input('estado'));
         }
 
         $evidencias = $consulta->get();
+
 
         return view('evidencias.index', ['evidencias' => $evidencias]);
 
@@ -34,7 +35,8 @@ class EvidenciaController extends Controller {
      public function show(int $id): View
     {
         
-        $evidencia = Evidencia::findOrFail($id);
+        $evidencia = Evidencia::with('estudiante')->with('tarea')->findOrFail($id);
+
         return view('evidencias.show', ['id' => $id, 'evidencia' => $evidencia]);
     }
 
