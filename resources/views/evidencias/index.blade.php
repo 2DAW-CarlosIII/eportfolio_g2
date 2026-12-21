@@ -4,8 +4,7 @@
     <p>{{ $evidencias->count() }} evidencias</p>
     <x-boton-filtros />
     @forelse ($evidencias as $evidencia)
-        
-        <x-tarjeta-evidencia-listado :id="$evidencia->id" :evidencia="$evidencia" />
+        <x-tarjeta-evidencia-listado :id="$evidencia->id" :evidencia="$evidencia"  />
     @empty
         <p>No hay evidencias disponibles.</p>
     @endforelse

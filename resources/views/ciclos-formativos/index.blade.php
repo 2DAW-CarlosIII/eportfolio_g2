@@ -13,6 +13,9 @@
     
     <!-- Botones para filtrar por grado, ponemos la ruta y al lado los parámetros que queremos pasarle -->
     <div class="flex gap-3 pt-2">
+        <x-bookme.boton :href="route('ciclos-formativos.index')">
+            Todos
+        </x-bookme.boton>
         <x-bookme.boton :href="route('ciclos-formativos.index', ['grado' => 'basico'])">
             Grado Básico
         </x-bookme.boton>

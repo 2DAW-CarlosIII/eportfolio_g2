@@ -8,9 +8,9 @@ use App\Models\FamiliaProfesional;
 
 class FamiliaProfesionalController extends Controller
 {
-    public function index(Request $request)
+      public function index(Request $request)
     {
-        $query = FamiliaProfesional::orderBy('nombre');
+        $query = FamiliaProfesional::withCount('ciclos')->orderBy('nombre');
 
         if ($request->filled('buscar')) {
             $query->where('nombre', 'like', '%' . $request->buscar . '%');
@@ -23,13 +23,14 @@ class FamiliaProfesionalController extends Controller
 
     public function show($id)
     {
-        $familia = FamiliaProfesional::findOrFail($id);
+        $familia = FamiliaProfesional::with('ciclos')->findOrFail($id);
 
         return view('familias-profesionales.show', [
             'id' => $id,
             'familia' => $familia
         ]);
     }
+
 
     public function create()
     {
