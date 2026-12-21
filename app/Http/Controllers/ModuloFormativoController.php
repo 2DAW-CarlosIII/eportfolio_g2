@@ -11,7 +11,7 @@ class ModuloFormativoController extends Controller
 {
     public function index(): View
     {
-        $consulta = ModuloFormativo::query();
+        $consulta = ModuloFormativo::with('ciclo');
 
         if (request()->filled('curso')) {
             $consulta->where('curso_escolar', request('curso'));
@@ -19,8 +19,7 @@ class ModuloFormativoController extends Controller
 
         $modulosFormativos = $consulta->get();
         $modulosFormativos->each(function ($moduloFormativo) {
-            $cicloFormativo = CicloFormativo::find($moduloFormativo->ciclo_formativo_id);
-            $moduloFormativo->codigo_ciclo = $cicloFormativo?->codigo;
+            $moduloFormativo->codigo_ciclo = $moduloFormativo->ciclo?->codigo;
         });
 
         return view('modulos-formativos.index', [
@@ -33,12 +32,13 @@ class ModuloFormativoController extends Controller
 
     public function show(string $id): View
     {
-        $moduloFormativo = ModuloFormativo::findOrFail($id);
-        $cicloFormativo = CicloFormativo::find($moduloFormativo->ciclo_formativo_id);
+        $moduloFormativo = ModuloFormativo::with(['ciclo', 'docente'])->findOrFail($id);
 
         return view('modulos-formativos.show', [
             'moduloFormativo' => $moduloFormativo,
-            'codigoCiclo' => $cicloFormativo?->codigo,
+            'codigoCiclo' => $moduloFormativo->ciclo?->codigo,
+            'nombreCiclo' => $moduloFormativo->ciclo?->nombre,
+            'nombreDocente' => $moduloFormativo->docente?->name ?? 'Sin docente asignado',
             'id' => $id,
         ]);
     }
@@ -67,12 +67,11 @@ class ModuloFormativoController extends Controller
 
     public function edit(string $id): View
     {
-        $moduloFormativo = ModuloFormativo::findOrFail($id);
-        $cicloFormativo = CicloFormativo::find($moduloFormativo->ciclo_formativo_id);
+        $moduloFormativo = ModuloFormativo::with('ciclo')->findOrFail($id);
 
         return view('modulos-formativos.edit', [
             'moduloFormativo' => $moduloFormativo,
-            'codigoCiclo' => $cicloFormativo?->codigo,
+            'codigoCiclo' => $moduloFormativo->ciclo?->codigo,
             'id' => $id,
         ]);
     }
