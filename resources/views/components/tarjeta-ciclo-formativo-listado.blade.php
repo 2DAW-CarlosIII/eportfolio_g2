@@ -3,6 +3,7 @@
 <li class="rounded-lg bg-white p-4 shadow">
     <div class="space-y-3 sm:col-span-2">
         <p><strong>Código</strong> {{ $cicloFormativo['codigo'] }}</p>
+        <p><strong>Familia profesional</strong> {{ $cicloFormativo->familia?->nombre }}</p>
         <h2 class="text-2xl font-semibold">{{ $cicloFormativo['nombre'] }}</h2>
         <div @class([
             'font-bold',
